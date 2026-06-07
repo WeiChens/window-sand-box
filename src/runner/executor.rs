@@ -671,10 +671,14 @@ impl SandboxRunner {
         }
 
         // 1. 解析 SID 并创建受限令牌
+        // ⚠️ 必须绑定变量保活！LocalSid::Drop 调用 LocalFree 释放内存，
+        //    不绑定的话临时值在分号处释放，write_ptrs 变为悬空指针。
+        let write_sids = session.resolve_write_sids()?;
         let write_ptrs: Vec<*mut std::ffi::c_void> =
-            session.resolve_write_sids()?.iter().map(|s| s.as_ptr()).collect();
+            write_sids.iter().map(|s| s.as_ptr()).collect();
 
-        let bl_sid_ptr = match session.resolve_blacklist_sid() {
+        let bl_sid = session.resolve_blacklist_sid();
+        let bl_sid_ptr = match &bl_sid {
             Ok(sid) => Some(sid.as_ptr()),
             Err(e) => {
                 eprintln!("⚠ 黑名单 SID 解析失败，黑名单 ACL 将不生效: {e}");
@@ -771,10 +775,14 @@ impl SandboxRunner {
         }
 
         // 1. 解析 SID 并创建受限令牌
+        // ⚠️ 必须绑定变量保活！LocalSid::Drop 调用 LocalFree 释放内存，
+        //    不绑定的话临时值在分号处释放，write_ptrs 变为悬空指针。
+        let write_sids = session.resolve_write_sids()?;
         let write_ptrs: Vec<*mut std::ffi::c_void> =
-            session.resolve_write_sids()?.iter().map(|s| s.as_ptr()).collect();
+            write_sids.iter().map(|s| s.as_ptr()).collect();
 
-        let bl_sid_ptr = match session.resolve_blacklist_sid() {
+        let bl_sid = session.resolve_blacklist_sid();
+        let bl_sid_ptr = match &bl_sid {
             Ok(sid) => Some(sid.as_ptr()),
             Err(e) => {
                 eprintln!("⚠ 黑名单 SID 解析失败，黑名单 ACL 将不生效: {e}");
@@ -846,10 +854,14 @@ impl SandboxRunner {
         }
 
         // 1. 在当前线程解析 SID 并创建受限令牌（提前失败，不启动线程）
+        // ⚠️ 必须绑定变量保活！LocalSid::Drop 调用 LocalFree 释放内存，
+        //    不绑定的话临时值在分号处释放，write_ptrs 变为悬空指针。
+        let write_sids = session.resolve_write_sids()?;
         let write_ptrs: Vec<*mut std::ffi::c_void> =
-            session.resolve_write_sids()?.iter().map(|s| s.as_ptr()).collect();
+            write_sids.iter().map(|s| s.as_ptr()).collect();
 
-        let bl_sid_ptr = match session.resolve_blacklist_sid() {
+        let bl_sid = session.resolve_blacklist_sid();
+        let bl_sid_ptr = match &bl_sid {
             Ok(sid) => Some(sid.as_ptr()),
             Err(e) => {
                 eprintln!("⚠ 黑名单 SID 解析失败，黑名单 ACL 将不生效: {e}");
