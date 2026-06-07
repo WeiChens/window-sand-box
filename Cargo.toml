@@ -2,6 +2,14 @@
 name = "window-sand-box"
 version = "0.1.0"
 edition = "2021"
+description = "Windows 沙盒终端执行工具 — 使用受限令牌、ACL 和私有桌面隔离进程权限，提供安全的命令执行环境"
+license = "MIT"
+readme = "README.md"
+homepage = "https://github.com/WeiChens/window-sand-box"
+repository = "https://github.com/WeiChens/window-sand-box"
+documentation = "https://docs.rs/window-sand-box"
+keywords = ["sandbox", "windows", "security", "acl", "token", "restricted-token"]
+categories = ["os::windows-apis", "development-tools::testing"]
 
 [[bin]]
 name = "wsbx"
